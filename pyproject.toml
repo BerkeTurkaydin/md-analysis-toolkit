@@ -1,0 +1,28 @@
+[project]
+name = "mdtoolkit"
+version = "0.1.0"
+description = "A collection of MD simulation post-processing and analysis tools for GROMACS/MDAnalysis workflows"
+requires-python = ">=3.9"
+dependencies = [
+    "MDAnalysis>=2.0",
+    "numpy",
+    "matplotlib",
+    "scipy",
+]
+
+[project.scripts]
+mdtk-hbond-count       = "mdtoolkit.hbond.count:main"
+mdtk-hbond-plot        = "mdtoolkit.hbond.plot:main"
+mdtk-contact-map       = "mdtoolkit.contact_map.contact_map:main"
+mdtk-xtc-to-dcd        = "mdtoolkit.contact_map.convert_xtc_dcd:main"
+mdtk-sort-interactions = "mdtoolkit.contact_map.sort_interactions:main"
+mdtk-angle             = "mdtoolkit.angles.g_angle:main"
+mdtk-psi-dihedral      = "mdtoolkit.dihedral.psi_dihedral:main"
+mdtk-rmsd-plot         = "mdtoolkit.dihedral.rmsd_plot:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
